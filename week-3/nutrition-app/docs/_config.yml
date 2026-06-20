@@ -1,0 +1,25 @@
+title: "NutriTrack — User Guide"
+description: "Track calories, macros, water, and trends on web + mobile. A feature guide for users, plus architecture docs for developers."
+
+# Remote theme (Cayman) served via the jekyll-remote-theme plugin.
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+
+# Render Markdown via kramdown + GitHub-Flavored Markdown.
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Make sure the dated decision-log Markdown files are processed as pages.
+include:
+  - "*.md"
+
+# Keep build artifacts and meta files out of the published site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .sass-cache
+  - .jekyll-cache
+  - node_modules

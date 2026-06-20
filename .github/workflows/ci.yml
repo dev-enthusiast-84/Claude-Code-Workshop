@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Each project is self-contained. Workflows must live at the repo root (GitHub
+# requirement), so jobs are scoped to a project via `working-directory`.
+# Add a job per project as the workshop grows.
+jobs:
+  nutrition-app:
+    name: nutrition-app (week-3) — typecheck, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week-3/nutrition-app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: week-3/nutrition-app/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Typecheck (core + web + mobile)
+        run: yarn typecheck
+
+      - name: Unit tests (@calorie/core)
+        run: yarn workspace @calorie/core test
+
+      - name: Build web
+        run: yarn workspace @calorie/web build

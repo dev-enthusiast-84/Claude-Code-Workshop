@@ -1,0 +1,57 @@
+# ───────────────────────────────────────────────────────────────────────────
+# Repo-wide ignores (workshop root). Each project also has its own .gitignore
+# so it stays self-contained (e.g. for a sparse checkout of one project).
+# ───────────────────────────────────────────────────────────────────────────
+
+# Dependencies (any project)
+node_modules/
+.pnp.*
+
+# Secrets / environment — NEVER commit real values. Only *.example is tracked.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Signing keys, certificates & service-account files (mobile + OAuth + email)
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.der
+*.keystore
+*.jks
+*.mobileprovision
+*.certSigningRequest
+google-services.json
+GoogleService-Info.plist
+secrets/
+
+# Local runtime databases (never commit user data)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Tests / coverage
+coverage/
+.nyc_output/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.cache/

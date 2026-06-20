@@ -1,0 +1,38 @@
+{
+  "name": "calorie-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calorie tracker delivered as a web app (Next.js) and a native mobile app (Expo) as separate packages in a yarn-workspaces monorepo.",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "yarn workspace @calorie/web dev",
+    "dev:mobile": "yarn workspace @calorie/mobile start",
+    "typecheck": "yarn workspaces run typecheck",
+
+    "test": "yarn test:core && yarn test:web && yarn test:mobile",
+    "test:core": "yarn workspace @calorie/core test",
+    "test:web": "yarn workspace @calorie/web test",
+    "test:mobile": "yarn workspace @calorie/mobile test",
+    "e2e": "yarn workspace @calorie/web e2e",
+
+    "build": "yarn build:web",
+    "build:web": "yarn workspace @calorie/web build",
+    "build:mobile": "yarn workspace @calorie/mobile export",
+    "start": "yarn workspace @calorie/web start",
+
+    "verify": "yarn typecheck && yarn test:core && yarn build:web",
+
+    "package:android": "yarn workspace @calorie/mobile build:android",
+    "package:ios": "yarn workspace @calorie/mobile build:ios",
+    "package:mobile": "yarn workspace @calorie/mobile build:all",
+
+    "deploy:web": "yarn workspace @calorie/web deploy",
+    "deploy:web:preview": "yarn workspace @calorie/web deploy:preview",
+    "deploy:mobile": "yarn workspace @calorie/mobile submit:all",
+    "deploy:mobile:ota": "yarn workspace @calorie/mobile update"
+  }
+}

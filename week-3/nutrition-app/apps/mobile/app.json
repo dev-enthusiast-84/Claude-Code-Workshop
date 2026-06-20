@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Calorie Tracker",
+    "slug": "calorie-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "calorietracker",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F2EC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.calorietracker.app",
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "com.calorietracker.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F2EC"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to analyze meals.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to analyze meals."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to scan food barcodes."
+        }
+      ],
+      "expo-apple-authentication",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#15663C"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
