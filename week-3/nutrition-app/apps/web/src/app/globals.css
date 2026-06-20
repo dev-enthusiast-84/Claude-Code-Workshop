@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Semantic color tokens (channel-only RGB so Tailwind opacity modifiers work).
+ * The default is a refined dark theme; `.light` re-declares the same variables
+ * for a high-contrast light treatment.
+ */
+:root,
+.dark {
+  color-scheme: dark;
+
+  /*
+   * NutriTrack dark theme — a coherent dark variant of the SAME green-forward
+   * hues used in light: deep green-charcoal canvas, light fg, brighter brand
+   * green for AAA on dark. ONE brand color for all primary/active states;
+   * red is reserved strictly for danger / over-goal.
+   */
+  --c-canvas: 13 23 18; /* deep green-charcoal #0D1712 */
+  --c-surface: 20 33 26; /* #14211A */
+  --c-surface-2: 27 43 34; /* #1B2B22 */
+  --c-surface-hover: 36 56 45; /* #24382D */
+  --c-border: 45 66 53; /* #2D4235 */
+  --c-border-strong: 67 94 78; /* #435E4E */
+
+  --c-fg: 233 240 235; /* #E9F0EB — AAA on canvas */
+  --c-fg-muted: 178 197 186; /* #B2C5BA */
+  --c-fg-subtle: 138 159 147; /* #8A9F93 */
+
+  --c-brand: 63 176 107; /* #3FB06B — brighter brand green, AAA on dark */
+  --c-brand-fg: 124 213 159; /* #7CD59F — brand-colored text on dark */
+  --c-brand-muted: 22 48 34; /* tinted bg #163022 */
+
+  /* Semantic status: success=green, warning=amber, danger=red accent. */
+  --c-success: 70 188 117; /* #46BC75 */
+  --c-success-fg: 124 213 159; /* #7CD59F */
+  --c-warning: 243 201 105; /* #F3C969 */
+  --c-warning-fg: 247 213 142; /* #F7D58E */
+  --c-warning-bg: 92 64 12; /* #5C400C — tinted amber bg on dark */
+  --c-danger: 233 110 103; /* #E96E67 — danger / over-goal only */
+  --c-danger-fg: 245 150 144; /* #F59690 */
+  --c-danger-muted: 56 24 22; /* #381816 */
+  --c-info: 63 176 107; /* = brand green */
+  --c-ring: 63 176 107; /* = brand green */
+
+  /* Macro accents (distinct + accessible on dark). */
+  --c-protein: 63 176 107; /* green */
+  --c-carbs: 243 201 105; /* amber/gold */
+  --c-fat: 233 110 103; /* red */
+}
+
+.light {
+  color-scheme: light;
+
+  /* Neutrals — warm oat canvas, white cards. */
+  --c-canvas: 244 242 236; /* #F4F2EC */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-surface-2: 239 237 228; /* #EFEDE4 */
+  --c-surface-hover: 232 229 218; /* #E8E5DA */
+  --c-border: 226 222 211; /* #E2DED3 */
+  --c-border-strong: 203 197 181; /* #CBC5B5 */
+
+  /* Foreground — AAA-minded greys with a green cast. */
+  --c-fg: 23 39 30; /* #17271E — body text, ≥12:1 on canvas/white (AAA) */
+  --c-fg-muted: 63 82 71; /* #3F5247 — ≥7:1 on white (AAA body) */
+  --c-fg-subtle: 94 111 100; /* #5E6F64 — ~4.7:1 (AA; large/secondary only) */
+
+  /* Brand (PRIMARY) — ONE green for primary buttons, active tabs, chips, logo. */
+  --c-brand: 21 102 60; /* #15663C — white text ≈5.3:1 (AAA large/UI) */
+  --c-brand-fg: 14 74 43; /* #0E4A2B — brand-colored TEXT on white (AAA) */
+  --c-brand-muted: 228 240 233; /* #E4F0E9 — tint bg */
+
+  --c-success: 27 127 70; /* #1B7F46 */
+  --c-success-fg: 14 93 49; /* #0E5D31 — success text */
+  --c-warning: 138 90 0; /* #8A5A00 — text-safe amber */
+  --c-warning-fg: 110 72 0; /* #6E4800 */
+  --c-warning-bg: 243 201 105; /* #F3C969 */
+  --c-danger: 179 38 30; /* #B3261E — danger / over-goal only */
+  --c-danger-fg: 140 27 21; /* #8C1B15 — danger text */
+  --c-danger-muted: 251 231 229; /* #FBE7E5 */
+  --c-info: 21 102 60; /* = brand green */
+  --c-ring: 21 102 60; /* = brand green */
+
+  /* Macro accents (distinct + accessible): protein green, carbs gold, fat red. */
+  --c-protein: 21 102 60; /* #15663C green */
+  --c-carbs: 138 90 0; /* #8A5A00 amber/gold */
+  --c-fat: 179 38 30; /* #B3261E red */
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-canvas text-foreground antialiased;
+}
+
+/* Calorie / macro figures read better with lining tabular numerals. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Display typeface for headings and hero numbers. */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01";
+  letter-spacing: -0.01em;
+}
+
+/* Accessible, consistent focus ring across interactive elements. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-canvas;
+}
+
+/* Hide number input spinners for a cleaner control look. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Refined, subtle scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-border-strong)) transparent;
+}
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--c-border-strong));
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Skeleton shimmer. */
+.skeleton {
+  @apply relative overflow-hidden bg-surface-2;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--c-border) / 0.6),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

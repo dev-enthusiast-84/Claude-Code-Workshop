@@ -1,0 +1,9 @@
+title: Claude Code Workshop
+description: A collection of projects built during the Claude Code Workshop.
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+# Each project ships its own self-contained docs site, published under its path
+# (e.g. /week-3/nutrition-app/). This root site is the workshop landing page.
+exclude:
+  - week-3
